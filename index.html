@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Magic for Kids</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>✨ Math Magic for Kids ✨</h1>
+    <p>Learn Counting, Tables &amp; Numbers the Fun Way!</p>
+  </header>
+
+  <!-- Main 5-Card Grid -->
+  <main class="container">
+
+    <!-- 1. Forward Counting -->
+    <section class="card card-blue">
+      <div class="card-header">`
+        <span class="emoji">🚀</span>
+        <h2>1. Forward Counting</h2>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="fwd-start">Start Number</label>
+          <input type="number" id="fwd-start" value="1" min="0" max="500" />
+        </div>
+        <div class="input-group">
+          <label for="fwd-end">End Number</label>
+          <input type="number" id="fwd-end" value="20" min="1" max="500" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-blue" onclick="generateForward()">Generate</button>
+        <button class="btn btn-clear" onclick="clearOutput('fwd-output')">Clear</button>
+      </div>
+      <div id="fwd-output" class="output-box">
+        <span class="placeholder-text">Click Generate to count forward!</span>
+      </div>
+    </section>
+
+    <!-- 2. Backward Counting -->
+    <section class="card card-orange">
+      <div class="card-header">
+        <span class="emoji">⏪</span>
+        <h2>2. Backward Counting</h2>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="bwd-start">Start From</label>
+          <input type="number" id="bwd-start" value="20" min="1" max="500" />
+        </div>
+        <div class="input-group">
+          <label for="bwd-end">End At</label>
+          <input type="number" id="bwd-end" value="1" min="0" max="500" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-orange" onclick="generateBackward()">Count Back</button>
+        <button class="btn btn-clear" onclick="clearOutput('bwd-output')">Clear</button>
+      </div>
+      <div id="bwd-output" class="output-box">
+        <span class="placeholder-text">Click Count Back to count down!</span>
+      </div>
+    </section>
+
+    <!-- 3. Multiplication Table -->
+    <section class="card card-purple">
+      <div class="card-header">
+        <span class="emoji">✖️</span>
+        <h2>3. Multiplication Table</h2>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="table-num">Table Number</label>
+          <input type="number" id="table-num" value="2" min="1" max="100" />
+        </div>
+        <div class="input-group">
+          <label for="table-len">Up To (Length)</label>
+          <input type="number" id="table-len" value="10" min="1" max="50" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-purple" onclick="generateTable()">Show Table</button>
+        <button class="btn btn-clear" onclick="clearOutput('table-output')">Clear</button>
+      </div>
+      <div id="table-output" class="output-box">
+        <span class="placeholder-text">Enter a number and click Show Table!</span>
+      </div>
+    </section>
+
+    <!-- 4. Even & Odd Checker -->
+    <section class="card card-green">
+      <div class="card-header">
+        <span class="emoji">🔢</span>
+        <h2>4. Even &amp; Odd Checker</h2>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="eo-num">Enter Any Number</label>
+          <input type="number" id="eo-num" value="14" min="0" max="10000" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="checkEvenOdd()">Check</button>
+        <button class="btn btn-green-outline" onclick="showEvenOddList()">Show 1–20 Even &amp; Odd</button>
+        <button class="btn btn-clear" onclick="clearOutput('eo-output')">Clear</button>
+      </div>
+      <div id="eo-output" class="output-box">
+        <span class="placeholder-text">Check if a number is Even or Odd!</span>
+      </div>
+    </section>
+
+    <!-- 5. Simple Kids Calculator -->
+    <section class="card card-pink">
+      <div class="card-header">
+        <span class="emoji">🧮</span>
+        <h2>5. Kids Calculator</h2>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label for="calc-num1">First Number</label>
+          <input type="number" id="calc-num1" value="8" />
+        </div>
+        <div class="input-group">
+          <label for="calc-num2">Second Number</label>
+          <input type="number" id="calc-num2" value="4" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-pink" onclick="calculate('+')">+ Add</button>
+        <button class="btn btn-pink" onclick="calculate('-')">− Subtract</button>
+        <button class="btn btn-pink" onclick="calculate('*')">× Multiply</button>
+        <button class="btn btn-pink" onclick="calculate('/')">÷ Divide</button>
+      </div>
+      <div id="calc-output" class="output-box">
+        <span class="placeholder-text">Pick an operation above to see the answer!</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    Made with ❤️ for Kids Learning Math
+  </footer>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
